@@ -27,7 +27,7 @@ public final class Solution {
 
     public static void main(String[] args) {
         if (args.length != 1 || !args[0].equals("--check")) {
-            System.out.println("Starter compiled. Implement getPage, then run: java Solution.java --check");
+            System.out.println("Starter compiled. Implement getPage, then run: java browser/Solution.java --check");
             return;
         }
         Instant t = Instant.parse("2026-01-01T00:00:00Z");

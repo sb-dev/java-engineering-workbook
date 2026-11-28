@@ -161,10 +161,9 @@ Finish with one correctness test, one useful metric and one scaling limit. For a
 
 Use the review scores for scope, data, concurrency and recovery. Keep one correction supported by evidence. The goal is clearer reasoning, not a larger architecture.
 
-## Sources — optional further reading
+## Further reading
 
-- [System-design training plan](https://docs.google.com/document/d/1vqFG4eFnKKWkre8faLGcieg16Bf1LgdYqYyzn7r4LDE/edit): syllabus and scenario coverage.
-- [Day 1 workbook](https://docs.google.com/document/d/10rj7I7gkP1FMNIW5ydvc1vqy7JW4wFMpqqnB1PIwaW8/edit): subscription version and reservation rules.
+- The [exercise coverage map](java/exercise-bank.md#coverage-map) links each system-design topic to a drill. See [B01](java/exercise-bank.md#b01--subscription-updates) for subscription versions and [B02](java/exercise-bank.md#b02--last-seat-reservations) for reservation rules.
 - [Java 21 Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html): controllable time for tests.
 - [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) and [clock functions](https://www.postgresql.org/docs/current/functions-datetime.html): short transactions and current-time checks.
 - [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) and [webhooks](https://docs.stripe.com/webhooks): request identity and repeated delivery. This pack defines its own small API contract; it is not a Stripe client.

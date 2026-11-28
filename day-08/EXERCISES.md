@@ -6,7 +6,7 @@ Build small Java components, test their rules, and explain what must change when
 
 1. Open `java/` as a Maven project with JDK 21, or import the root Maven project.
 2. Run `sh ./mvnw test` from `java/`. On Windows, use `.\mvnw.cmd test`.
-3. Read `java/exercise.md`. Keep the study notes, hints and `solution/` packages closed during the mocks.
+3. Read `java/exercise.md`. Keep the lesson, hints and `solution/` packages closed during the mocks.
 4. Write your own tests. A passing setup check does not mean an exercise is complete.
 
 The first run needs access to Maven Central. No database, Docker, Redis, Kafka or cloud account is required. See [VERIFICATION.md](VERIFICATION.md) for the checks that ran.
@@ -17,7 +17,7 @@ The first run needs access to Maven Central. No database, Docker, Redis, Kafka o
 | --- | ---: | --- | --- |
 | M1: local IDE mock | 60 min | `java/mock-ide.md` | Transfer component, tests and spoken reasoning |
 | M2: browser-style mock | 60 min | `java/mock-browser.md` | Standalone history query, assertions and complexity explanation |
-| Review | 30 min | `REVIEW.md`, then the study Doc | Evidence, one correction and one repeat drill |
+| Review | 30 min | [Review](REVIEW.md), then the [lesson](LESSON.md) | Evidence, one correction and one repeat drill |
 
 Only these blocks belong to the 150-minute session. The bank and Spring companion are additional practice. Do not try to finish the whole bank in one sitting.
 
