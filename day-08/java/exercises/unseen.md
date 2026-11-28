@@ -57,6 +57,8 @@ Record one correctness test, one operational metric, and one scaling limit. Comp
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b08--unseen-component) · [Solution notes](../../SOLUTIONS.md#b08--unseen-component) · [Reference implementation](../src/main/java/training/day08/solution/unseen/CapacityPool.java) · [Reference check](../src/test/java/training/day08/solution/unseen/UnseenReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=UnseenReferenceCheck test`.

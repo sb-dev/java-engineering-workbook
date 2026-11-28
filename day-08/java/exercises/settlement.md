@@ -28,6 +28,8 @@ Failure trace: the same settlement file is imported twice. Design question: wher
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b12--settlement-shortfall) · [Solution notes](../../SOLUTIONS.md#b12--settlement-shortfall) · [Reference implementation](../src/main/java/training/day08/solution/settlement/SettlementMatcher.java) · [Reference check](../src/test/java/training/day08/solution/settlement/SettlementMatcherReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=SettlementMatcherReferenceCheck test`.

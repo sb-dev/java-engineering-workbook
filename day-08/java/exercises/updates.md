@@ -26,6 +26,8 @@ Changed requirement: keep history for each customer. Define cursor scope and aut
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b05--reconnect-after-missed-updates) · [Solution notes](../../SOLUTIONS.md#b05--reconnect-after-missed-updates) · [Reference implementation](../src/main/java/training/day08/solution/updates/UpdateLog.java) · [Reference check](../src/test/java/training/day08/solution/updates/UpdateLogReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=UpdateLogReferenceCheck test`.

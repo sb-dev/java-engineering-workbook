@@ -32,6 +32,8 @@ Failure trace: booking commits and its response is lost. Design question: compar
 
 ### After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b02--reservations) · [Solution notes](../../SOLUTIONS.md#b02--reservations) · [Reference implementation](../src/main/java/training/day08/solution/reservations/ReservationBook.java) · [Reference check](../src/test/java/training/day08/solution/reservations/ReservationBookReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=ReservationBookReferenceCheck test`.
@@ -51,6 +53,8 @@ Example: patient A holds 09:00; patient B gets empty for 09:00 but can hold 09:3
 Failure trace: the patient sees a timeout after confirmation. Design question: which identity and token must the retry carry? Change: appointments now have variable lengths. Explain why a unique slot key alone cannot prevent overlapping appointments.
 
 ### After your attempt
+
+Record your result in the [review](../../REVIEW.md) first.
 
 The reference check includes an appointment-specific case.
 

@@ -34,6 +34,8 @@ Failure trace: the partner accepts the request but its callback never arrives. D
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b03--partner-uncertainty) · [Solution notes](../../SOLUTIONS.md#b03--partner-uncertainty) · [Reference implementation](../src/main/java/training/day08/solution/partner/PartnerTransfer.java) · [Reference check](../src/test/java/training/day08/solution/partner/PartnerTransferReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=PartnerTransferReferenceCheck test`.

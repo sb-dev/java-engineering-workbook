@@ -33,6 +33,8 @@ Failure trace: stop after a correction is recorded but before the cursor advance
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b07--reconciliation) · [Solution notes](../../SOLUTIONS.md#b07--reconciliation) · [Reference implementation](../src/main/java/training/day08/solution/reconciliation/Reconciler.java) · [Reference check](../src/test/java/training/day08/solution/reconciliation/ReconcilerReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=ReconcilerReferenceCheck test`.

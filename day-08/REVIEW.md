@@ -32,7 +32,7 @@ Score each area: **0** = missing or unsafe; **1** = incomplete; **2** = mechanis
 - First scaling limit:
 - Restart or rollout risk:
 
-## Bank exercise record
+## Practice drill record
 
 Copy this block for each exercise you attempt.
 

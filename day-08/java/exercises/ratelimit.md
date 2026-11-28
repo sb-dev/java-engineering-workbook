@@ -25,6 +25,8 @@ Changed requirement: smooth bursts across a boundary. Show how two accepted grou
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b13--fixed-window-rate-limit) · [Solution notes](../../SOLUTIONS.md#b13--fixed-window-rate-limit) · [Reference implementation](../src/main/java/training/day08/solution/ratelimit/FixedWindowRateLimiter.java) · [Reference check](../src/test/java/training/day08/solution/ratelimit/RateLimiterReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=RateLimiterReferenceCheck test`.

@@ -29,6 +29,8 @@ Failure trace: stop before commit, then after commit but before acknowledgement.
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b01--subscription-updates) · [Solution notes](../../SOLUTIONS.md#b01--subscription-updates) · [Reference implementation](../src/main/java/training/day08/solution/subscriptions/SubscriptionReducer.java) · [Reference check](../src/test/java/training/day08/solution/subscriptions/SubscriptionReducerReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=SubscriptionReducerReferenceCheck test`.

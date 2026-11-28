@@ -39,6 +39,8 @@ Reference: `solution.feed.FeedAssembler`. This code processes a list. It does no
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b09--feed-assembly) · [Solution notes](../../SOLUTIONS.md#b09--feed-assembly) · [Reference implementation](../src/main/java/training/day08/solution/feed/FeedAssembler.java) · [Reference check](../src/test/java/training/day08/solution/feed/FeedAssemblerReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=FeedAssemblerReferenceCheck test`.

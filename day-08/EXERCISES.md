@@ -23,7 +23,7 @@ The core session takes 150 minutes.
 - Pick a [Java practice drill](java/exercise.md#practice-drills) based on your review.
 - Allow 60 minutes for each [architecture rehearsal](architecture-exercises.md).
 - Practise HTTP mapping and MockMvc in the [Spring exercise](spring/exercise.md).
-- The [lesson](LESSON.md) explains the required patterns. Open it after the mocks or before a bank exercise.
+- The [lesson](LESSON.md) explains the required patterns. Open it after the mocks or before a practice drill.
 
 ## After your attempt
 

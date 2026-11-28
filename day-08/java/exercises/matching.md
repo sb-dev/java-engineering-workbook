@@ -33,6 +33,8 @@ Failure trace: assignment succeeds but the worker stops before notification. Res
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b10--driver-offers-and-assignment) · [Solution notes](../../SOLUTIONS.md#b10--driver-offers-and-assignment) · [Reference implementation](../src/main/java/training/day08/solution/matching/DriverMatcher.java) · [Reference check](../src/test/java/training/day08/solution/matching/DriverMatcherReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=DriverMatcherReferenceCheck test`.

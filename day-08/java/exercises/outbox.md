@@ -35,6 +35,8 @@ Changed requirement: add a second sender worker. Define a claim or lease and rec
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b04--reliable-notifications) · [Solution notes](../../SOLUTIONS.md#b04--reliable-notifications) · [Reference implementation](../src/main/java/training/day08/solution/outbox/Outbox.java) · [Reference check](../src/test/java/training/day08/solution/outbox/OutboxReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=OutboxReferenceCheck test`.
