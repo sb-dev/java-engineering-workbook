@@ -14,7 +14,7 @@ sh ./mvnw test
 
 The default smoke test starts the learner application and checks that its service and controller are wired. It does not invoke the unfinished method.
 
-Implement `exercise.ExerciseTransferController.submit`. Write your own MVC tests in the exercise test package. Keep `solution.ReferenceTransferController` closed until after your attempt.
+Implement [`ExerciseTransferController.submit`](src/main/java/training/day08/spring/exercise/ExerciseTransferController.java). Write MVC tests under `src/test/java/training/day08/spring/exercise/`.
 
 ## Endpoint
 
@@ -68,6 +68,8 @@ The first request is registered but its HTTP response is lost. Retry it with the
 Then restart the process. Explain why the in-memory service can no longer prove that the key was used. State the database uniqueness rule and transaction boundary needed before claiming durable idempotency. Do not add a database to this focused drill.
 
 ## After your attempt
+
+[Hints](../HINTS.md#spring--transfer-http-mapping) · [Solution notes](../SOLUTIONS.md#spring--transfer-http-mapping) · [Reference implementation](src/main/java/training/day08/spring/solution/ReferenceTransferController.java) · [Reference check](src/test/java/training/day08/spring/solution/TransferControllerReferenceCheck.java)
 
 ```sh
 sh ./mvnw -Dtest='*ReferenceCheck' test

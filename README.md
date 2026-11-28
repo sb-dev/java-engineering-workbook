@@ -16,7 +16,7 @@ Start with [Day 1](day-01/EXERCISES.md). Each day has a Java module and a Spring
 ## Work through a day
 
 1. Open the day’s `EXERCISES.md` for the session order. Read `LESSON.md` for the concepts and worked examples. On Day 8, complete the two coding mocks before opening the lesson. The exercise bank and Spring companion are additional practice.
-2. Use `java/exercise.md` and `spring/exercise.md` for the contracts. Days 1 and 2 ask you to create classes. Later days supply skeletons. Write tests against the practice classes.
+2. Find the contracts through `java/exercise.md` and `spring/exercise.md`. Days 1 and 2 ask you to create classes. Later days supply skeletons. Write tests against the practice classes.
 3. If you get stuck, open `HINTS.md` at the relevant exercise and read one level.
 4. Record your results in `REVIEW.md`. Then open `SOLUTIONS.md` for the reasoning and links to the reference code.
 
