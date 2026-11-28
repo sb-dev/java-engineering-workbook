@@ -6,7 +6,7 @@ Return stable pages of channel history without a database or a framework.
 
 Use `java/browser/Solution.java` as the one-file browser-editor submission. It has only Java 21 standard-library imports. Keep the class name `Solution` if the editor requires it. You can also work in the Maven `exercise.history.MessageHistory` class.
 
-Compile the starter before the 60-minute mock:
+From `day-08/java/`, compile the starter before the 60-minute mock:
 
 ```sh
 java browser/Solution.java
@@ -81,4 +81,4 @@ These are design traces, not claims about this in-memory implementation.
 4. Ten identical reads arrive before the first completes. Sketch a map of query keys to in-flight futures. Include the access scope, channel, cursor and limit in each key, so callers with different permissions cannot share a result. Remove the entry on success or failure. Explain why this is request coalescing, not a permanent cache, and what prevents one caller's cancellation from cancelling everyone's work.
 5. Migrate history while writes continue. Define a snapshot position, an ordered change stream and a durable checkpoint. Replay changes idempotently. Compare row counts and sampled content, track replication lag, and shadow-read before cutover. Trace a crash between destination write and checkpoint update. Keep the old store until rollback and consistency criteria are met.
 
-After the attempt, use the separate study note and hints. The reference is in `solution.history`; the standalone reference is `browser/solution/Solution.java`.
+After the attempt, open the [lesson](../LESSON.md) and [hints](../HINTS.md). The Maven reference is in `solution.history`. From `day-08/java/`, run the standalone reference checks with `java browser/solution/Solution.java --check`.
