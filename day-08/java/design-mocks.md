@@ -1,0 +1,61 @@
+# Unseen architecture mocks
+
+Do one mock per session. Allow 60 minutes for the attempt. Review is additional time. Do not open `src/main/java/training/day08/solution/DESIGN-REVIEW.md` before you finish.
+
+These are original practice prompts. They are not reported interview questions. Keep the requirement-change and failure sections closed until your first design is coherent. You need a design, not code.
+
+For either mock, produce: scope and exclusions; load assumptions; API and records; one end-to-end flow; one atomic rule; a failure trace; one alternative; one test, metric and scaling limit.
+
+## D1 — Financial mock
+
+<details>
+<summary>Open when starting D1</summary>
+
+A company reimburses employee expenses. An approved expense can be included in one payout. A payout uses a single company bank account and one currency. Several administrators can submit payout batches at the same time. Employees need an accurate status, including when a bank outcome is not yet known.
+
+Design approval-to-payout processing and bank-result reconciliation. Approval policy and receipt recognition are outside scope. Start with 50,000 expenses per day and a peak of 200 submissions per second. Treat these as supplied practice assumptions, not measured demand.
+
+Clarify which records own approval, payout commitment and bank outcome. Explain how a batch avoids paying the same expense twice. Show how an employee can inspect the current state after a lost response.
+
+<details>
+<summary>Reveal after the initial design: changed requirement</summary>
+
+A bank limit requires one approved batch to be split into several payouts. The user still needs one batch summary. Some payouts can complete while others remain unresolved. Adapt the model without treating the batch as one all-or-nothing external transaction.
+
+</details>
+
+<details>
+<summary>Reveal next: failure</summary>
+
+The bank accepted a payout. The client timed out. The callback is missing. A restarted reconciliation worker sees the corresponding bank statement line twice. Trace the payout, cash commitment and employee-visible state.
+
+</details>
+
+</details>
+
+## D2 — Non-financial mock
+
+<details>
+<summary>Open when starting D2</summary>
+
+A media team uploads large video files. Editors request a preview and a set of thumbnail images. The work can take several minutes. Users can close the page and later inspect progress or download results. Failed work must be recoverable without losing the original upload.
+
+Design upload acceptance, job execution, status updates and result retrieval. Video editing, content recommendations and global low-latency streaming are outside scope. Start with 10,000 uploads per day, files up to 2 GB, and 500 concurrent jobs. These are supplied practice assumptions.
+
+Clarify when an upload is accepted and when processing is complete. Show records, object references and the rule for publishing one current result version. Choose polling or a live status channel and explain the choice.
+
+<details>
+<summary>Reveal after the initial design: changed requirement</summary>
+
+Editors can cancel a request or request a new preview version while the old worker is still running. Old workers must not replace the result of the new request.
+
+</details>
+
+<details>
+<summary>Reveal next: failure</summary>
+
+A worker wrote its result objects, then stopped before it recorded completion. A replacement worker starts. The first worker later resumes. Trace how the system prevents stale publication and how unused objects are recovered.
+
+</details>
+
+</details>

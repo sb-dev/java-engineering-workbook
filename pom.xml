@@ -23,5 +23,7 @@
     <module>day-06/spring</module>
     <module>day-07/java</module>
     <module>day-07/spring</module>
+    <module>day-08/java</module>
+    <module>day-08/spring</module>
   </modules>
 </project>
