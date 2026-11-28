@@ -1,6 +1,6 @@
 # Day 08 Java
 
-Open this folder as a Maven project with JDK 21. Read `exercise.md` first.
+Open this folder as a Maven project with JDK 21. Start with the [Java exercise guide](exercise.md).
 
 ```sh
 sh ./mvnw test
@@ -18,6 +18,6 @@ sh ./mvnw -Dtest='*ReferenceCheck' test
 
 Select one class with `-Dtest=TransferProcessorReferenceCheck` or the class named in the exercise. A passing reference check does not validate your implementation.
 
-`browser/Solution.java` is the dependency-free second mock. It is outside Maven source folders. Follow `mock-browser.md`.
+The [message history brief](exercises/history.md) links to the Maven and standalone browser starters.
 
 All storage in this pack is in memory. Tests cover the stated local behaviour. They do not prove persistence, cross-process coordination or production performance.

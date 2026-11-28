@@ -1,40 +1,83 @@
 # Day 08 Java — Exercise guide
 
-Implement one component at a time. Preserve its public API. Read its input rules before writing code.
+Implement one component at a time. Preserve its public API, including the nested records and enums. Read its input rules before writing code.
 
 ## Setup
 
-Use JDK 21 and the wrapper in this folder. `sh ./mvnw test` runs the environment check and your normal `*Test` classes. It does not run the unfinished methods or the reference checks.
+Open `day-08/java/` as a Maven project with JDK 21, or import the root Maven project. From `day-08/java/`, run `sh ./mvnw test`. On Windows, use `.\mvnw.cmd test`. The first run needs access to Maven Central.
 
-Learner code is under `src/main/java/training/day08/exercise/`. Each scenario has a separate package. Reference code is under `solution/`. A learner class must not import or call a solution class.
+The default run checks your setup and runs any `*Test` classes you add. The exercises use in-memory models.
 
-## Choose the work
+Learner code is under `src/main/java/training/day08/exercise/`. Use the brief to find the starter, the test package and the reference. Keep learner code and tests independent of `solution` classes.
 
-| Work | Brief | How to use it |
-| --- | --- | --- |
-| M1 | `mock-ide.md` | 60-minute local IDE mock |
-| M2 | `mock-browser.md` | 60-minute standalone Java mock |
-| B01–B16 | `exercise-bank.md` | Additional focused practice |
-| B08 prompt | `unseen-component.md` | Open only when you start B08 |
-| D1 and D2 | `design-mocks.md` | Two separate 60-minute architecture mocks |
+## Timed mocks
 
-The bank is not part of the timed Day 08 session. Start with the pattern that your review identified as weakest.
+- [M1 — Idempotent internal transfers](exercises/transfers.md)
+- [M2 — Message history](exercises/history.md)
+
+## Practice drills
+
+After the timed session, choose a drill based on your review. Most drills take 20–40 minutes.
+
+- [B01 — Subscription updates](exercises/subscriptions.md)
+- [B02 — Last-seat reservations](exercises/reservations.md#b02--last-seat-reservations)
+- [B03 — External transfer uncertainty](exercises/partner.md)
+- [B04 — Reliable notifications](exercises/outbox.md)
+- [B05 — Reconnect after missed updates](exercises/updates.md)
+- [B06 — Cash commitments](exercises/cash.md)
+- [B07 — Restartable reconciliation](exercises/reconciliation.md)
+- [B08 — Unseen component](exercises/unseen.md) (open when you start B08)
+- [B09 — Chronological feeds and a ranking fallback](exercises/feed.md)
+- [B10 — Driver offers and assignment](exercises/matching.md)
+- [B11 — Appointment-booking transfer](exercises/reservations.md#b11--appointment-booking-transfer)
+- [B12 — Settlement shortfall](exercises/settlement.md)
+- [B13 — Fixed-window rate limit](exercises/ratelimit.md)
+- [B14 — Image-processing worker recovery](exercises/images.md)
+- [B15 — A memory-bounded integer set](exercises/boundedset.md)
+- [B16 — Merge ranked search results from shards](exercises/search.md)
 
 ## Work cycle
 
 1. State the rule that must always hold. Give a valid example and a failure example.
 2. Write a small test. Implement enough code to satisfy the stated contract.
-3. Add boundary, invalid-input and retry tests. Use a controlled clock where time affects the result.
+3. Add boundary, invalid-input and retry tests.
 4. Explain the cost and the limit of your implementation.
 5. Reveal the changed requirement. Trace the failure without looking at the solution.
-6. Record evidence in `../REVIEW.md`, then compare the reference.
+6. Record evidence in the [review](../REVIEW.md), then compare the reference.
 
-The briefs give cases to test. They do not provide a complete learner test suite. Write your own tests under `src/test/java/training/day08/exercise/` with names ending in `Test`.
+Name your tests with a `Test` suffix. Use a controlled clock for deadlines and a latch or barrier for concurrency tests. Each failure trace should name the remaining record, the safe retry and the result the user sees. Give one metric and one condition that would require a design change.
 
-To check a reference after your attempt:
+## Run the reference checks
+
+The briefs link to the check for each exercise. To run all Java reference checks from this module, use the following command.
 
 ```sh
 sh ./mvnw -Dtest='*ReferenceCheck' test
 ```
 
-The reference classes are examples, not the only valid designs. Match observable behaviour and justify a simpler alternative if it satisfies the contract.
+Match the contract and explain your design choices.
+
+## Coverage map
+
+| System-design plan | Exercise or review | What you practise |
+| --- | --- | --- |
+| Interview method and self-review | [Work cycle](#work-cycle), [review](../REVIEW.md) and [D1/D2](../architecture-exercises.md) | Scope, connected flow, data, atomic rule, recovery, test, metric and trade-off |
+| Day 1: partner baseline | [B01](exercises/subscriptions.md) | Versions, duplicate events, out-of-order updates and commit/acknowledgement trace |
+| Day 1: last-seat reservation | [B02](exercises/reservations.md#b02--last-seat-reservations) | Race, exact hold identity, expiry, retry and database versus cache authority |
+| Day 2: internal transfers | [M1](exercises/transfers.md) | Precise money, balanced entries, concurrent spending, idempotency and lost responses |
+| Day 2: external uncertainty | [B03](exercises/partner.md) | UNKNOWN outcomes, late evidence, recovery and the reservation/payment boundary |
+| Day 3: reliable notifications | [B04](exercises/outbox.md) | Atomic change-to-event handoff, duplicate delivery, receiver outage and retry age |
+| Day 3: live updates | [B05](exercises/updates.md) | Replay, retention gaps, snapshots and transport choices |
+| Day 4: cash commitments | [B06](exercises/cash.md) | Fresh cash, commitments, concurrent allocations and stale-feed policy |
+| Day 4: reconciliation | [B07](exercises/reconciliation.md) | Matching, checkpoint restart, duplicate-safe corrections and investigation |
+| Day 5: unseen rehearsal | [B08](exercises/unseen.md), [D2](../architecture-exercises.md#d2--non-financial-mock) | Unseen problem, changed requirement, failure and review |
+| Optional Day 6: Twitter | [B09](exercises/feed.md) | Feed order, fan-out choices, celebrity load, pagination and ranking fallback |
+| Optional Day 7: Uber | [B10](exercises/matching.md), [B02](exercises/reservations.md#b02--last-seat-reservations), [B04](exercises/outbox.md), [B05](exercises/updates.md) | Fresh locations, offers, assignment, expiry, notification and reconnect |
+| Optional Day 8: Discord | [M2](exercises/history.md) storage follow-ups | Channel/time query, cursor, hot partition, coalescing and live migration |
+| Further: appointment booking | [B11](exercises/reservations.md#b11--appointment-booking-transfer) | Reuse the reservation rule with clinician/time slots |
+| Further: settlement shortfall | [B12](exercises/settlement.md) | Match one line to many transfers; separate accounts and currencies |
+| Further: rate limiter | [B13](exercises/ratelimit.md) | Atomic quota decision, boundary bursts and shared-store failure |
+| Further: image processing | [B14](exercises/images.md) | Upload, worker ownership, retry, completion and notification |
+| Further: memory limit and bit vector | [B15](exercises/boundedset.md) | Bounded integer membership and explicit memory cost |
+| Further: sharded search | [B16](exercises/search.md) | Ordered merge, deduplication, bounded output and incomplete results |
+| Full architecture mocks | [D1/D2](../architecture-exercises.md) | One unseen financial and one unseen non-financial design, 60 minutes each |

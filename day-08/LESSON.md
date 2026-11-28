@@ -163,7 +163,7 @@ Use the review scores for scope, data, concurrency and recovery. Keep one correc
 
 ## Further reading
 
-- The [exercise coverage map](java/exercise-bank.md#coverage-map) links each system-design topic to a drill. See [B01](java/exercise-bank.md#b01--subscription-updates) for subscription versions and [B02](java/exercise-bank.md#b02--last-seat-reservations) for reservation rules.
+- The [exercise coverage map](java/exercise.md#coverage-map) links each system-design topic to a drill. See [B01](java/exercises/subscriptions.md) for subscription versions and [B02](java/exercises/reservations.md#b02--last-seat-reservations) for reservation rules.
 - [Java 21 Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html): controllable time for tests.
 - [PostgreSQL row locks](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS) and [clock functions](https://www.postgresql.org/docs/current/functions-datetime.html): short transactions and current-time checks.
 - [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) and [webhooks](https://docs.stripe.com/webhooks): request identity and repeated delivery. This pack defines its own small API contract; it is not a Stripe client.

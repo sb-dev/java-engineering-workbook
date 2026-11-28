@@ -6,7 +6,7 @@ Open this prompt when your attempt begins. Do not read the reference package or 
 
 A museum lends audio guides to visitors. One group can request several guides. Two staff terminals can submit requests at the same time. Keep an exact count of guides still available.
 
-Implement `training.day08.exercise.unseen.CapacityPool`:
+Implement [`CapacityPool`](../src/main/java/training/day08/exercise/unseen/CapacityPool.java). Write tests under `src/test/java/training/day08/exercise/unseen/`.
 
 ```java
 CapacityPool(int capacity)
@@ -54,3 +54,9 @@ A request is accepted, but the terminal receives no response. It retries. Then t
 ## Review
 
 Record one correctness test, one operational metric, and one scaling limit. Compare one database transaction with a separate cache counter. Score scope, data model, concurrency and recovery from `0` to `2`. Write one correction before opening the reference.
+
+## After your attempt
+
+[Hints](../../HINTS.md#b08--unseen-component) · [Solution notes](../../SOLUTIONS.md#b08--unseen-component) · [Reference implementation](../src/main/java/training/day08/solution/unseen/CapacityPool.java) · [Reference check](../src/test/java/training/day08/solution/unseen/UnseenReferenceCheck.java)
+
+From `day-08/java/`, run `sh ./mvnw -Dtest=UnseenReferenceCheck test`.

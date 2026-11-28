@@ -1,8 +1,8 @@
-# Mock 1 — Idempotent internal transfers
+# M1 — Idempotent internal transfers
 
 Goal: implement a small transfer processor and explain what a retry can safely repeat.
 
-Use 60 minutes in your IDE. Work in `training.day08.exercise.transfers`. Write JUnit tests against your own code. Keep the reference package and hints closed.
+Allow 60 minutes in your IDE. Start with [`TransferProcessor`](../src/main/java/training/day08/exercise/transfers/TransferProcessor.java). Write tests under `src/test/java/training/day08/exercise/transfers/`. Keep the reference package and hints closed.
 
 ## Problem
 
@@ -74,6 +74,10 @@ This exercise uses process memory. A lock can prevent local races. It does not m
 
 </details>
 
-## Finish
+## After your attempt
 
-Record your original result in `../REVIEW.md`. Then compare with `src/main/java/training/day08/solution/transfers/TransferProcessor.java` and `TransferProcessorReferenceCheck`.
+Record your result in the [review](../../REVIEW.md) first.
+
+[Hints](../../HINTS.md#m1--internal-transfers) · [Solution notes](../../SOLUTIONS.md#m1--internal-transfers) · [Reference implementation](../src/main/java/training/day08/solution/transfers/TransferProcessor.java) · [Reference check](../src/test/java/training/day08/solution/transfers/TransferProcessorReferenceCheck.java)
+
+From `day-08/java/`, run `sh ./mvnw -Dtest=TransferProcessorReferenceCheck test`.

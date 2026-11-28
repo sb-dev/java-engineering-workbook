@@ -1,6 +1,6 @@
 # Unseen architecture mocks
 
-Do one mock per session. Allow 60 minutes for the attempt. Review is additional time. Do not open `src/main/java/training/day08/solution/DESIGN-REVIEW.md` before you finish.
+Do one mock per session. Allow 60 minutes for the attempt. Review is additional time.
 
 These are original practice prompts. They are not reported interview questions. Keep the requirement-change and failure sections closed until your first design is coherent. You need a design, not code.
 
@@ -59,3 +59,7 @@ A worker wrote its result objects, then stopped before it recorded completion. A
 </details>
 
 </details>
+
+## After your attempt
+
+Record your result in the [design review rubric](REVIEW.md#design-review). Then compare the [reference designs](java/src/main/java/training/day08/solution/DESIGN-REVIEW.md).

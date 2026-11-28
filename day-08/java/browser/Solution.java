@@ -20,7 +20,7 @@ public final class Solution {
         Objects.requireNonNull(value, name);
         if (value.isBlank()) throw new IllegalArgumentException(name + " is blank");
     }
-    // Implement the contract in mock-browser.md. Write tests in the exercise package.
+    // Implement the contract in exercises/history.md. Write tests in the exercise package.
     public static Page getPage(List<Message> messages, String channelId, Cursor before, int limit) {
         throw new UnsupportedOperationException("TODO M2");
     }
@@ -39,6 +39,6 @@ public final class Solution {
         Page last = getPage(messages,"c",first.nextCursor(),1);
         if (!last.items().equals(List.of(messages.get(0))) || last.nextCursor()!=null)
             throw new AssertionError("last page");
-        System.out.println("3 example checks passed. Add your own cases from mock-browser.md.");
+        System.out.println("3 example checks passed. Add your own cases from exercises/history.md.");
     }
 }
