@@ -36,6 +36,8 @@ Reference: `solution.search.ShardedSearch`. The core consumes already-fetched re
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b16--sharded-search) · [Solution notes](../../SOLUTIONS.md#b16--sharded-search) · [Reference implementation](../src/main/java/training/day08/solution/search/ShardedSearch.java) · [Reference check](../src/test/java/training/day08/solution/search/ShardedSearchReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=ShardedSearchReferenceCheck test`.

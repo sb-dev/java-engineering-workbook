@@ -32,6 +32,8 @@ Failure trace: stop a worker after producing an output but before recording comp
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b14--image-processing-worker-recovery) · [Solution notes](../../SOLUTIONS.md#b14--image-processing-worker-recovery) · [Reference implementation](../src/main/java/training/day08/solution/images/ImageJobs.java) · [Reference check](../src/test/java/training/day08/solution/images/ImageJobsReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=ImageJobsReferenceCheck test`.

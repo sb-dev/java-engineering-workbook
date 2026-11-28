@@ -36,6 +36,8 @@ Reference: `solution.boundedset.BoundedIntSet`.
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b15--integer-membership) · [Solution notes](../../SOLUTIONS.md#b15--integer-membership) · [Reference implementation](../src/main/java/training/day08/solution/boundedset/BoundedIntSet.java) · [Reference check](../src/test/java/training/day08/solution/boundedset/BoundedIntSetReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=BoundedIntSetReferenceCheck test`.

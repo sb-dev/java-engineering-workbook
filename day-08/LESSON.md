@@ -2,7 +2,7 @@
 
 Turn a system rule into a small, tested Java component. Then state what the component does not guarantee.
 
-Read this after the two coding mocks. For the exercise bank, read the relevant section before your attempt. The briefs contain exact APIs and examples. No external reading is required.
+Read this after the two coding mocks. Before a [practice drill](java/exercise.md#practice-drills), read the relevant section. The briefs contain exact APIs and examples. No external reading is required.
 
 ## 1. Start with the rule
 

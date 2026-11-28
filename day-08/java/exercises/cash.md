@@ -36,6 +36,8 @@ Failure trace: the feed goes stale before a payout deadline. Design question: ex
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 [Hints](../../HINTS.md#b06--cash-commitments) · [Solution notes](../../SOLUTIONS.md#b06--cash-commitments) · [Reference implementation](../src/main/java/training/day08/solution/cash/CashAllocator.java) · [Reference check](../src/test/java/training/day08/solution/cash/CashAllocatorReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=CashAllocatorReferenceCheck test`.

@@ -85,6 +85,8 @@ These are design traces, not claims about this in-memory implementation.
 
 ## After your attempt
 
+Record your result in the [review](../../REVIEW.md) first.
+
 Open the [lesson](../../LESSON.md) and compare the [standalone reference](../browser/solution/Solution.java). From `day-08/java/`, run `java browser/solution/Solution.java --check`.
 
 [Hints](../../HINTS.md#m2--message-history) · [Solution notes](../../SOLUTIONS.md#m2--message-history) · [Reference implementation](../src/main/java/training/day08/solution/history/MessageHistory.java) · [Reference check](../src/test/java/training/day08/solution/history/MessageHistoryReferenceCheck.java)

@@ -69,6 +69,8 @@ Then restart the process. Explain why the in-memory service can no longer prove 
 
 ## After your attempt
 
+Record your result in the [review](../REVIEW.md) first.
+
 [Hints](../HINTS.md#spring--transfer-http-mapping) · [Solution notes](../SOLUTIONS.md#spring--transfer-http-mapping) · [Reference implementation](src/main/java/training/day08/spring/solution/ReferenceTransferController.java) · [Reference check](src/test/java/training/day08/spring/solution/TransferControllerReferenceCheck.java)
 
 ```sh

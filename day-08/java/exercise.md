@@ -6,7 +6,9 @@ Implement one component at a time. Preserve its public API, including the nested
 
 Open `day-08/java/` as a Maven project with JDK 21, or import the root Maven project. From `day-08/java/`, run `sh ./mvnw test`. On Windows, use `.\mvnw.cmd test`. The first run needs access to Maven Central.
 
-The default run checks your setup and runs any `*Test` classes you add. The exercises use in-memory models.
+The default run checks your setup and runs any `*Test` classes you add. A passing setup check only confirms the environment. Write and run your own tests to check the exercise.
+
+The exercises use in-memory models. A JVM lock coordinates threads within one process. Use durable storage for state that must survive a process restart.
 
 Learner code is under `src/main/java/training/day08/exercise/`. Use the brief to find the starter, the test package and the reference. Keep learner code and tests independent of `solution` classes.
 
@@ -43,9 +45,9 @@ After the timed session, choose a drill based on your review. Most drills take 2
 3. Add boundary, invalid-input and retry tests.
 4. Explain the cost and the limit of your implementation.
 5. Reveal the changed requirement. Trace the failure without looking at the solution.
-6. Record evidence in the [review](../REVIEW.md), then compare the reference.
+6. Record your result in the [review](../REVIEW.md) before opening the reference implementation or running its checks.
 
-Name your tests with a `Test` suffix. Use a controlled clock for deadlines and a latch or barrier for concurrency tests. Each failure trace should name the remaining record, the safe retry and the result the user sees. Give one metric and one condition that would require a design change.
+Name your tests with a `Test` suffix. Use a controlled clock for deadlines and a latch or barrier for concurrency tests. Avoid sleep-based tests. Each failure trace should name the remaining record, the safe retry and the result the user sees. Give one metric and one condition that would require a design change.
 
 ## Run the reference checks
 
@@ -55,7 +57,7 @@ The briefs link to the check for each exercise. To run all Java reference checks
 sh ./mvnw -Dtest='*ReferenceCheck' test
 ```
 
-Match the contract and explain your design choices.
+Treat the reference as one example. Use a simpler design if it meets the contract, and explain why it works.
 
 ## Coverage map
 
