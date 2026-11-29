@@ -4,20 +4,32 @@ Start with [`FixedWindowRateLimiter`](../src/main/java/training/day08/exercise/r
 
 Goal: decide and consume a per-key request allowance atomically.
 
+## Task
 
+Implement the constructor and `allow` for one limiter instance. Use a controlled clock to run calls on both sides of a window boundary. Assert `allowed`, `remaining` and `resetsAt`. Discuss shared limits and burst control after the core passes.
+
+## API
 
 ```java
 FixedWindowRateLimiter(Clock clock, int limit, Duration window)
 Decision allow(String key)
 ```
 
+## Contract
+
 Windows align to Unix epoch time. Use `floor(epochMillis / windowMillis)` as the window index. A key can make `limit` accepted calls per window. Rejected calls do not consume extra allowance. `Decision` contains `allowed`, remaining allowance after the call, and the exclusive window end `resetsAt`. At that end, start a new window. Keys are independent.
 
-Require a positive limit and a positive whole-millisecond window. Invalid values or blank keys throw `IllegalArgumentException`; null arguments throw `NullPointerException`. If time moves backwards after an earlier call, throw `IllegalStateException`. Unrepresentable time arithmetic throws `ArithmeticException`. Do not change counters after rejected input.
+Require a positive limit and a positive whole-millisecond window. Invalid values or blank keys throw `IllegalArgumentException`; null arguments throw `NullPointerException`. If time moves backwards after an earlier call, throw `IllegalStateException` even when the key changes. Unrepresentable time arithmetic throws `ArithmeticException`. Do not change counters after rejected input.
 
-Example: limit `2`, window `10s`, calls at `00:00:01` return remaining `1`, then `0`, then rejected with `0`. At `00:00:10`, the next call succeeds with `1` remaining.
+## Example
 
-Tests to write: independent keys, exact reset time, rejected calls, backwards clock, and simultaneous callers sharing one allowance.
+limit `2`, window `10s`, calls at `00:00:01` return remaining `1`, then `0`, then rejected with `0`. At `00:00:10`, the next call succeeds with `1` remaining.
+
+## Tests to write
+
+Cover independent keys, exact reset time, rejected calls, backwards clock, and simultaneous callers sharing one allowance.
+
+## Design follow-up
 
 Failure trace: one application instance loses access to the shared limiter store. State whether it rejects requests or permits them and why. The supplied core has no shared store.
 
@@ -27,6 +39,6 @@ Changed requirement: smooth bursts across a boundary. Show how two accepted grou
 
 Record your result in the [review](../../REVIEW.md) first.
 
-[Hints](../../HINTS.md#b13--fixed-window-rate-limit) · [Solution notes](../../SOLUTIONS.md#b13--fixed-window-rate-limit) · [Reference implementation](../src/main/java/training/day08/solution/ratelimit/FixedWindowRateLimiter.java) · [Reference check](../src/test/java/training/day08/solution/ratelimit/RateLimiterReferenceCheck.java)
+[Hints](../../HINTS.md#b13--fixed-window-rate-limit) · [Detailed solution](../../solutions/ratelimit.md) · [Reference implementation](../src/main/java/training/day08/solution/ratelimit/FixedWindowRateLimiter.java) · [Reference check](../src/test/java/training/day08/solution/ratelimit/RateLimiterReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=RateLimiterReferenceCheck test`.

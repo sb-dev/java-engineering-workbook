@@ -16,6 +16,10 @@ The default smoke test starts the learner application and checks that its servic
 
 Implement [`ExerciseTransferController.submit`](src/main/java/training/day08/spring/exercise/ExerciseTransferController.java). Write MVC tests under `src/test/java/training/day08/spring/exercise/`.
 
+## Task
+
+Implement the learner controller method and write MockMvc tests for `POST /transfers`. Use one service instance for the first request and its retry so the test checks the stored key. Keep binding and exception handling in the supplied Spring components.
+
 ## Endpoint
 
 ```http
@@ -59,7 +63,7 @@ The service is an in-memory request registry. A 201 response means the request w
 
 Use MockMvc to check a new request, identical replay, changed amount, missing header, blank header, zero amount, blank account, equal accounts and malformed JSON.
 
-Check that a replay returns the exact original transfer ID. Check the response body as well as the status.
+After an invalid request, retry the same key with a valid request and expect `201`. Check that a replay returns the exact original transfer ID. Check the response body as well as the status.
 
 ## Failure and changed requirement
 
@@ -71,7 +75,7 @@ Then restart the process. Explain why the in-memory service can no longer prove 
 
 Record your result in the [review](../REVIEW.md) first.
 
-[Hints](../HINTS.md#spring--transfer-http-mapping) · [Solution notes](../SOLUTIONS.md#spring--transfer-http-mapping) · [Reference implementation](src/main/java/training/day08/spring/solution/ReferenceTransferController.java) · [Reference check](src/test/java/training/day08/spring/solution/TransferControllerReferenceCheck.java)
+[Hints](../HINTS.md#spring--transfer-http-mapping) · [Detailed solution](../solutions/transfer-http.md) · [Reference implementation](src/main/java/training/day08/spring/solution/ReferenceTransferController.java) · [Reference check](src/test/java/training/day08/spring/solution/TransferControllerReferenceCheck.java)
 
 ```sh
 sh ./mvnw -Dtest='*ReferenceCheck' test

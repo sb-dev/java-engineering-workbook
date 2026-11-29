@@ -4,6 +4,12 @@ Start with [`BoundedIntSet`](../src/main/java/training/day08/exercise/boundedset
 
 Store membership without one object per integer.
 
+## Task
+
+Implement the set using the supplied API. Exercise both sides of the word boundary at 63 and 64. Compare a sequence of operations with a seeded reference set in your tests. Discuss sparse IDs after the core passes.
+
+## API
+
 ```java
 public BoundedIntSet(int universeSize)
 public boolean add(int value)
@@ -13,7 +19,7 @@ public int size()
 public long storageBytes()
 ```
 
-### Core contract
+## Contract
 
 - `universeSize` is in 0–1,000,000. Valid values are `0 <= value < universeSize`.
 - `add` returns true only when it inserts a new value. `remove` returns true only when it removes an existing value.
@@ -24,20 +30,24 @@ public long storageBytes()
 - An invalid universe causes `IllegalArgumentException`. An out-of-range value causes `IndexOutOfBoundsException`.
 - Concurrent access is outside the core contract.
 
-Example: universe 65 uses 16 payload bytes. Adding 0 and 64 gives size 2. Adding 64 again returns false.
+## Example
 
-Tests: values 0, 63, 64 and the last valid value; duplicates; removal; invalid values; empty universe; a seeded comparison against `HashSet<Integer>`.
+universe 65 uses 16 payload bytes. Adding 0 and 64 gives size 2. Adding 64 again returns false.
+
+## Tests to write
+
+Cover values 0, 63, 64 and the last valid value; duplicates; removal; invalid values; empty universe; a seeded comparison against `HashSet<Integer>`.
+
+## Design follow-up
 
 Failure trace: a negative value arrives. Reject it before computing the array index or shift.
 
 Changed requirement: the IDs become sparse 64-bit numbers. Explain why allocating one bit for every possible ID is no longer suitable. Compare a hash set with a compressed bitmap or an external sorted stream. State the memory budget before choosing.
 
-Reference: `solution.boundedset.BoundedIntSet`.
-
 ## After your attempt
 
 Record your result in the [review](../../REVIEW.md) first.
 
-[Hints](../../HINTS.md#b15--integer-membership) · [Solution notes](../../SOLUTIONS.md#b15--integer-membership) · [Reference implementation](../src/main/java/training/day08/solution/boundedset/BoundedIntSet.java) · [Reference check](../src/test/java/training/day08/solution/boundedset/BoundedIntSetReferenceCheck.java)
+[Hints](../../HINTS.md#b15--integer-membership) · [Detailed solution](../../solutions/boundedset.md) · [Reference implementation](../src/main/java/training/day08/solution/boundedset/BoundedIntSet.java) · [Reference check](../src/test/java/training/day08/solution/boundedset/BoundedIntSetReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=BoundedIntSetReferenceCheck test`.

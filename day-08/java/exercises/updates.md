@@ -4,11 +4,19 @@ Start with [`UpdateLog`](../src/main/java/training/day08/exercise/updates/Update
 
 Goal: return either a continuous event sequence or one current-state snapshot.
 
+## Task
+
+Implement the constructor, `append` and `replay` for one history. Test a cursor at the edge of the retained history and one just behind it. Describe per-customer scoping and transport choices after the tests pass.
+
+## API
+
 ```java
 UpdateLog(int capacity)
 Update append(String value)
 Replay replay(long afterExclusive)
 ```
+
+## Contract
 
 Sequences start at `1`. Retain only the latest `capacity` updates. The value of the latest update is the complete current state, not a partial patch. `Replay` contains `snapshotRequired`, `latestSequence`, `snapshot`, and `updates`.
 
@@ -16,9 +24,15 @@ If every update after the cursor is retained, return those updates in sequence o
 
 The empty log accepts cursor `0` and returns no updates. Reject cursors below zero or above the latest sequence. Reject a non-positive capacity or blank value with `IllegalArgumentException`. Null values throw `NullPointerException`. Results are immutable snapshots. Sequence overflow throws `ArithmeticException` without appending.
 
-Example: capacity `2`, values `A`, `B`, `C`. Cursor `1` returns sequences `2,3`. Cursor `0` requires snapshot `C` with latest sequence `3`.
+## Example
 
-Tests to write: empty log, exact retention boundary, current cursor, impossible cursor, snapshot stability after another append.
+capacity `2`, values `A`, `B`, `C`. Cursor `1` returns sequences `2,3`. Cursor `0` requires snapshot `C` with latest sequence `3`.
+
+## Tests to write
+
+Cover empty log, exact retention boundary, current cursor, impossible cursor, snapshot stability after another append.
+
+## Design follow-up
 
 Failure trace: a client disconnects after sequence `1`. Retention advances while it is offline. Explain why partial replay without a gap signal is unsafe.
 
@@ -28,6 +42,6 @@ Changed requirement: keep history for each customer. Define cursor scope and aut
 
 Record your result in the [review](../../REVIEW.md) first.
 
-[Hints](../../HINTS.md#b05--reconnect-after-missed-updates) · [Solution notes](../../SOLUTIONS.md#b05--reconnect-after-missed-updates) · [Reference implementation](../src/main/java/training/day08/solution/updates/UpdateLog.java) · [Reference check](../src/test/java/training/day08/solution/updates/UpdateLogReferenceCheck.java)
+[Hints](../../HINTS.md#b05--reconnect-after-missed-updates) · [Detailed solution](../../solutions/updates.md) · [Reference implementation](../src/main/java/training/day08/solution/updates/UpdateLog.java) · [Reference check](../src/test/java/training/day08/solution/updates/UpdateLogReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=UpdateLogReferenceCheck test`.

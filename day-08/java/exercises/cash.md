@@ -6,6 +6,12 @@ Goal: reserve payout funds without confusing a posted balance with usable bank c
 
 Core: 30–40 minutes. Each instance is scoped to one bank account and one currency. All amounts use its minor unit. The initial posted balance is fixed during this drill.
 
+## Task
+
+Implement the cash allocator API. Start with the initial bank observation and a snapshot, then add reservations, release and observation updates. Use a controlled clock in tests. Assert the result and the snapshot after a declined request. Describe stale-feed handling and posted-balance updates as follow-ups.
+
+## API
+
 ```java
 CashAllocator(long postedBalance, long bankCash, Instant observedAt, Duration maxAge, Clock clock)
 Result reserve(String payoutId, long amountMinor)
@@ -18,6 +24,8 @@ record Snapshot(long postedBalance, long commitments, long customerAvailable,
                 long bankCash, long bankAvailable, long usableCash, boolean feedFresh) {}
 ```
 
+## Contract
+
 Initial balances are non-negative. Time values and clock are required. `maxAge` is positive. Observations cannot be in the future. Reject invalid inputs with `IllegalArgumentException`.
 
 For this bounded model, `customerAvailable = postedBalance - commitments` and `bankAvailable = bankCash - commitments`. `usableCash = max(0, min(customerAvailable, bankAvailable))`. Real systems may have other holds; those are excluded here.
@@ -28,9 +36,15 @@ An exact replay of a reserved ID returns `RESERVED`, even if the feed has since 
 
 Bank updates must not move observation time backwards. The same timestamp may repeat the same amount, but not a different amount. A lower observed bank balance may make `bankAvailable` negative. Preserve existing commitments, expose the shortfall, and refuse new allocations. This model contains only unexecuted commitments. `release` means cancelling a local commitment, not recording a successful payout. Keep bank observations on that same basis; execution and debit-to-snapshot matching are follow-ups.
 
-Example: posted 100, bank cash 70, commitment 40 gives customer-available 60 and bank-available 30. A new payout of 31 cannot reserve.
+## Example
 
-Tests: exact capacity, stale boundary, fresh retry, replay/conflict/release, falling bank balance and two concurrent payouts of 80 against 100.
+posted 100, bank cash 70, commitment 40 gives customer-available 60 and bank-available 30. A new payout of 31 cannot reserve.
+
+## Tests to write
+
+Cover exact capacity, stale boundary, fresh retry, replay/conflict/release, falling bank balance and two concurrent payouts of 80 against 100.
+
+## Design follow-up
 
 Failure trace: the feed goes stale before a payout deadline. Design question: explain the refusal policy and customer impact. Change: add intraday posted-balance updates without counting the same commitment twice. This in-memory model does not send payouts or reserve across service instances.
 
@@ -38,6 +52,6 @@ Failure trace: the feed goes stale before a payout deadline. Design question: ex
 
 Record your result in the [review](../../REVIEW.md) first.
 
-[Hints](../../HINTS.md#b06--cash-commitments) · [Solution notes](../../SOLUTIONS.md#b06--cash-commitments) · [Reference implementation](../src/main/java/training/day08/solution/cash/CashAllocator.java) · [Reference check](../src/test/java/training/day08/solution/cash/CashAllocatorReferenceCheck.java)
+[Hints](../../HINTS.md#b06--cash-commitments) · [Detailed solution](../../solutions/cash.md) · [Reference implementation](../src/main/java/training/day08/solution/cash/CashAllocator.java) · [Reference check](../src/test/java/training/day08/solution/cash/CashAllocatorReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=CashAllocatorReferenceCheck test`.

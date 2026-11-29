@@ -1,6 +1,6 @@
 # Day 08 Java — Exercise guide
 
-Implement one component at a time. Preserve its public API, including the nested records and enums. Read its input rules before writing code.
+Implement each unfinished constructor and method in the selected brief. Use the task section to choose the order. Preserve the public API, including nested records and enums.
 
 ## Setup
 

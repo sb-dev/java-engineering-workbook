@@ -1,6 +1,6 @@
 # M2 — Message history
 
-Return stable pages of channel history without a database or a framework.
+Page through channel history using an exclusive cursor. Implement one version for your attempt. Choose the browser editor or Maven below.
 
 ## Set up
 
@@ -27,7 +27,7 @@ record Cursor(Instant sentAt, String messageId)
 record Page(List<Message> items, Cursor nextCursor)
 ```
 
-The supplied records already validate their fields. Implement the method and write your own tests.
+Implement `getPage` using the supplied records. Start with the example below, then check all pages using each returned cursor. Record what changes between pages in the design follow-up.
 
 ## Contract
 
@@ -73,7 +73,7 @@ The process stops after returning the first page. Show how the client can resume
 
 </details>
 
-## Discord storage followups — after the mock
+## Storage design follow-ups — after the mock
 
 These are design traces, not claims about this in-memory implementation.
 
@@ -89,6 +89,6 @@ Record your result in the [review](../../REVIEW.md) first.
 
 Open the [lesson](../../LESSON.md) and compare the [standalone reference](../browser/solution/Solution.java). From `day-08/java/`, run `java browser/solution/Solution.java --check`.
 
-[Hints](../../HINTS.md#m2--message-history) · [Solution notes](../../SOLUTIONS.md#m2--message-history) · [Reference implementation](../src/main/java/training/day08/solution/history/MessageHistory.java) · [Reference check](../src/test/java/training/day08/solution/history/MessageHistoryReferenceCheck.java)
+[Hints](../../HINTS.md#m2--message-history) · [Detailed solution](../../solutions/history.md) · [Reference implementation](../src/main/java/training/day08/solution/history/MessageHistory.java) · [Reference check](../src/test/java/training/day08/solution/history/MessageHistoryReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=MessageHistoryReferenceCheck test`.

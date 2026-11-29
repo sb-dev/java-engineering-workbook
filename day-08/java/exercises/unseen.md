@@ -29,9 +29,9 @@ int available()
 
 Example: capacity `3`; request `A` asks for `2` and succeeds; request `B` asks for `2` and is rejected. Release `A`. Retry `B` and return the same rejection. A new request `C` may now ask for `2`.
 
-## Before coding
+## Task
 
-State the rule that must always hold. Name the state needed to enforce it. Choose a test that can expose two terminals allocating the last guide.
+State the rule that must always hold. Implement the constructor, `acquire`, `release` and `available` for the baseline contract. Test two terminals competing for the last guide. Record your baseline result before opening the changed requirement.
 
 ## Tests to write
 
@@ -40,7 +40,7 @@ Check exact capacity, an oversized request, identical and conflicting retries, r
 <details>
 <summary>Reveal the changed requirement after your first implementation</summary>
 
-Each owner can hold at most two guides across all requests. Add the rule without breaking existing idempotency or release behaviour. Decide whether the owner limit and total-capacity limit must be checked in one atomic operation. This extension is not implemented in the baseline reference.
+Each owner can hold at most two guides at a time across all accepted requests. Extend your baseline implementation. Test two different request IDs for the same owner, then release one and attempt a new request. Preserve existing idempotency and release behaviour. Decide whether the owner limit and total-capacity limit must be checked in one atomic operation. This extension is not implemented in the baseline reference.
 
 </details>
 
@@ -59,6 +59,6 @@ Record one correctness test, one operational metric, and one scaling limit. Comp
 
 Record your result in the [review](../../REVIEW.md) first.
 
-[Hints](../../HINTS.md#b08--unseen-component) · [Solution notes](../../SOLUTIONS.md#b08--unseen-component) · [Reference implementation](../src/main/java/training/day08/solution/unseen/CapacityPool.java) · [Reference check](../src/test/java/training/day08/solution/unseen/UnseenReferenceCheck.java)
+[Hints](../../HINTS.md#b08--unseen-component) · [Detailed solution](../../solutions/unseen.md) · [Reference implementation](../src/main/java/training/day08/solution/unseen/CapacityPool.java) · [Reference check](../src/test/java/training/day08/solution/unseen/UnseenReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=UnseenReferenceCheck test`.
