@@ -18,6 +18,6 @@ sh ./mvnw -Dtest='*ReferenceCheck' test
 
 Select one class with `-Dtest=TransferProcessorReferenceCheck` or the class named in the exercise. A passing reference check does not validate your implementation.
 
-The [message history brief](exercises/history.md) links to the Maven and standalone browser starters.
+The [message history brief](exercises/m2-message-history.md) links to the Maven and standalone browser starters.
 
 All storage in this pack is in memory. Tests cover the stated local behaviour. They do not prove persistence, cross-process coordination or production performance.

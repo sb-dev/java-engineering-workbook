@@ -1,6 +1,6 @@
 # Day 08 — Spring companion
 
-Start with [exercise.md](exercise.md). Use JDK 21.
+Start with [the transfer HTTP mapping brief](idempotent-transfer-http-mapping.md). Use JDK 21.
 
 - `sh ./mvnw test`: default application wiring smoke.
 - `sh ./mvnw -Dtest='*ReferenceCheck' test`: explicit reference MVC checks.

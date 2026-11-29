@@ -12,8 +12,8 @@ See [verification](VERIFICATION.md) for the checks that ran.
 
 | Block | Time | Open | Expected output |
 | --- | ---: | --- | --- |
-| M1 — Internal transfers | 60 min | [Transfers](java/exercises/transfers.md) | Transfer component, tests and spoken reasoning |
-| M2 — Message history | 60 min | [History](java/exercises/history.md) | History query, assertions and complexity explanation |
+| M1 — Internal transfers | 60 min | [Transfers](java/exercises/m1-idempotent-internal-transfers.md) | Transfer component, tests and spoken reasoning |
+| M2 — Message history | 60 min | [History](java/exercises/m2-message-history.md) | History query, assertions and complexity explanation |
 | Review | 30 min | [Review](REVIEW.md), then the [lesson](LESSON.md) | Evidence, one correction and one repeat drill |
 
 The core session takes 150 minutes.
@@ -21,8 +21,8 @@ The core session takes 150 minutes.
 ## More practice
 
 - Pick a [Java practice drill](java/exercise.md#practice-drills) based on your review.
-- Allow 60 minutes for each [architecture rehearsal](architecture-exercises.md).
-- Practise HTTP mapping and MockMvc in the [Spring exercise](spring/exercise.md).
+- Allow 60 minutes for each [architecture rehearsal](d1-d2-architecture-rehearsals.md).
+- Practise HTTP mapping and MockMvc in the [Spring exercise](spring/idempotent-transfer-http-mapping.md).
 - The [lesson](LESSON.md) explains the required patterns. Open it after the mocks or before a practice drill.
 
 ## After your attempt

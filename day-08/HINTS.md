@@ -49,7 +49,7 @@ Open only the relevant exercise. Read one level at a time. Keep the solutions cl
 
 ## B08 — Unseen component
 
-Open these hints only after attempting the [unseen component](java/exercises/unseen.md).
+Open these hints only after attempting the [unseen component](java/exercises/b08-unseen-component.md).
 
 1. A retry should not be a fresh capacity decision. Keep rejected and released request records too.
 2. Check for a prior request before changing the counter. Allocation and release each need one atomic transition. An owner limit would require its counter in the same transition.

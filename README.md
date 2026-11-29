@@ -11,12 +11,12 @@ Start with [Day 1](day-01/EXERCISES.md). Each day has a Java module and a Spring
 | [5](day-05/EXERCISES.md) | [Partitioning and top-K with a heap](day-05/LESSON.md) | [Repository queries with JPA and H2](day-05/spring/exercise.md) |
 | [6](day-06/EXERCISES.md) | [Binary search trees and time-range queries](day-06/LESSON.md) | [HTTP exception handling](day-06/spring/exercise.md) |
 | [7](day-07/EXERCISES.md) | [Union-Find and connectivity events](day-07/LESSON.md) | [Configuration binding and integration tests](day-07/spring/exercise.md) |
-| [8](day-08/EXERCISES.md) | [Pairing mocks and system-design patterns](day-08/LESSON.md) | [Transfer HTTP mapping and MockMvc](day-08/spring/exercise.md) |
+| [8](day-08/EXERCISES.md) | [Pairing mocks and system-design patterns](day-08/LESSON.md) | [Transfer HTTP mapping and MockMvc](day-08/spring/idempotent-transfer-http-mapping.md) |
 
 ## Work through a day
 
 1. Open the day’s `EXERCISES.md` for the session order. Read `LESSON.md` for the concepts and worked examples. On Day 8, complete the two coding mocks before opening the lesson. The [practice drills](day-08/java/exercise.md#practice-drills) and Spring companion are optional.
-2. Find the contracts through `java/exercise.md` and `spring/exercise.md`. Days 1 and 2 ask you to create classes. Later days supply skeletons. Write tests against the practice classes.
+2. Find the contracts in the day's Java and Spring exercise briefs. Days 1 and 2 ask you to create classes. Later days supply skeletons. Write tests against the practice classes.
 3. If you get stuck, open `HINTS.md` at the relevant exercise and read one level.
 4. Record your results in `REVIEW.md`. Then open `SOLUTIONS.md` for the reasoning and links to the reference code.
 

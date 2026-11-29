@@ -14,29 +14,29 @@ Learner code is under `src/main/java/training/day08/exercise/`. Use the brief to
 
 ## Timed mocks
 
-- [M1 — Idempotent internal transfers](exercises/transfers.md)
-- [M2 — Message history](exercises/history.md)
+- [M1 — Idempotent internal transfers](exercises/m1-idempotent-internal-transfers.md)
+- [M2 — Message history](exercises/m2-message-history.md)
 
 ## Practice drills
 
 After the timed session, choose a drill based on your review. Most drills take 20–40 minutes.
 
-- [B01 — Subscription updates](exercises/subscriptions.md)
-- [B02 — Last-seat reservations](exercises/reservations.md#b02--last-seat-reservations)
-- [B03 — External transfer uncertainty](exercises/partner.md)
-- [B04 — Reliable notifications](exercises/outbox.md)
-- [B05 — Reconnect after missed updates](exercises/updates.md)
-- [B06 — Cash commitments](exercises/cash.md)
-- [B07 — Restartable reconciliation](exercises/reconciliation.md)
-- [B08 — Unseen component](exercises/unseen.md) (open when you start B08)
-- [B09 — Chronological feeds and a ranking fallback](exercises/feed.md)
-- [B10 — Driver offers and assignment](exercises/matching.md)
-- [B11 — Appointment-booking transfer](exercises/reservations.md#b11--appointment-booking-transfer)
-- [B12 — Settlement shortfall](exercises/settlement.md)
-- [B13 — Fixed-window rate limit](exercises/ratelimit.md)
-- [B14 — Image-processing worker recovery](exercises/images.md)
-- [B15 — A memory-bounded integer set](exercises/boundedset.md)
-- [B16 — Merge ranked search results from shards](exercises/search.md)
+- [B01 — Subscription updates](exercises/b01-subscription-updates.md)
+- [B02 — Last-seat reservations](exercises/b02-b11-reservations-and-appointments.md#b02--last-seat-reservations)
+- [B03 — External transfer uncertainty](exercises/b03-external-transfer-uncertainty.md)
+- [B04 — Reliable notifications](exercises/b04-reliable-notifications.md)
+- [B05 — Reconnect after missed updates](exercises/b05-reconnect-after-missed-updates.md)
+- [B06 — Cash commitments](exercises/b06-cash-commitments.md)
+- [B07 — Restartable reconciliation](exercises/b07-restartable-reconciliation.md)
+- [B08 — Unseen component](exercises/b08-unseen-component.md) (open when you start B08)
+- [B09 — Chronological feeds and a ranking fallback](exercises/b09-chronological-feeds-and-a-ranking-fallback.md)
+- [B10 — Driver offers and assignment](exercises/b10-driver-offers-and-assignment.md)
+- [B11 — Appointment-booking transfer](exercises/b02-b11-reservations-and-appointments.md#b11--appointment-booking-transfer)
+- [B12 — Settlement shortfall](exercises/b12-settlement-shortfall.md)
+- [B13 — Fixed-window rate limit](exercises/b13-fixed-window-rate-limit.md)
+- [B14 — Image-processing worker recovery](exercises/b14-image-processing-worker-recovery.md)
+- [B15 — A memory-bounded integer set](exercises/b15-a-memory-bounded-integer-set.md)
+- [B16 — Merge ranked search results from shards](exercises/b16-merge-ranked-search-results-from-shards.md)
 
 ## Work cycle
 
@@ -63,23 +63,23 @@ Treat the reference as one example. Use a simpler design if it meets the contrac
 
 | System-design plan | Exercise or review | What you practise |
 | --- | --- | --- |
-| Interview method and self-review | [Work cycle](#work-cycle), [review](../REVIEW.md) and [D1/D2](../architecture-exercises.md) | Scope, connected flow, data, atomic rule, recovery, test, metric and trade-off |
-| Day 1: partner baseline | [B01](exercises/subscriptions.md) | Versions, duplicate events, out-of-order updates and commit/acknowledgement trace |
-| Day 1: last-seat reservation | [B02](exercises/reservations.md#b02--last-seat-reservations) | Race, exact hold identity, expiry, retry and database versus cache authority |
-| Day 2: internal transfers | [M1](exercises/transfers.md) | Precise money, balanced entries, concurrent spending, idempotency and lost responses |
-| Day 2: external uncertainty | [B03](exercises/partner.md) | UNKNOWN outcomes, late evidence, recovery and the reservation/payment boundary |
-| Day 3: reliable notifications | [B04](exercises/outbox.md) | Atomic change-to-event handoff, duplicate delivery, receiver outage and retry age |
-| Day 3: live updates | [B05](exercises/updates.md) | Replay, retention gaps, snapshots and transport choices |
-| Day 4: cash commitments | [B06](exercises/cash.md) | Fresh cash, commitments, concurrent allocations and stale-feed policy |
-| Day 4: reconciliation | [B07](exercises/reconciliation.md) | Matching, checkpoint restart, duplicate-safe corrections and investigation |
-| Day 5: unseen rehearsal | [B08](exercises/unseen.md), [D2](../architecture-exercises.md#d2--non-financial-mock) | Unseen problem, changed requirement, failure and review |
-| Optional Day 6: Twitter | [B09](exercises/feed.md) | Feed order, fan-out choices, celebrity load, pagination and ranking fallback |
-| Optional Day 7: Uber | [B10](exercises/matching.md), [B02](exercises/reservations.md#b02--last-seat-reservations), [B04](exercises/outbox.md), [B05](exercises/updates.md) | Fresh locations, offers, assignment, expiry, notification and reconnect |
-| Optional Day 8: Discord | [M2](exercises/history.md) storage follow-ups | Channel/time query, cursor, hot partition, coalescing and live migration |
-| Further: appointment booking | [B11](exercises/reservations.md#b11--appointment-booking-transfer) | Reuse the reservation rule with clinician/time slots |
-| Further: settlement shortfall | [B12](exercises/settlement.md) | Match one line to many transfers; separate accounts and currencies |
-| Further: rate limiter | [B13](exercises/ratelimit.md) | Atomic quota decision, boundary bursts and shared-store failure |
-| Further: image processing | [B14](exercises/images.md) | Upload, worker ownership, retry, completion and notification |
-| Further: memory limit and bit vector | [B15](exercises/boundedset.md) | Bounded integer membership and explicit memory cost |
-| Further: sharded search | [B16](exercises/search.md) | Ordered merge, deduplication, bounded output and incomplete results |
-| Full architecture mocks | [D1/D2](../architecture-exercises.md) | One unseen financial and one unseen non-financial design, 60 minutes each |
+| Interview method and self-review | [Work cycle](#work-cycle), [review](../REVIEW.md) and [D1/D2](../d1-d2-architecture-rehearsals.md) | Scope, connected flow, data, atomic rule, recovery, test, metric and trade-off |
+| Day 1: partner baseline | [B01](exercises/b01-subscription-updates.md) | Versions, duplicate events, out-of-order updates and commit/acknowledgement trace |
+| Day 1: last-seat reservation | [B02](exercises/b02-b11-reservations-and-appointments.md#b02--last-seat-reservations) | Race, exact hold identity, expiry, retry and database versus cache authority |
+| Day 2: internal transfers | [M1](exercises/m1-idempotent-internal-transfers.md) | Precise money, balanced entries, concurrent spending, idempotency and lost responses |
+| Day 2: external uncertainty | [B03](exercises/b03-external-transfer-uncertainty.md) | UNKNOWN outcomes, late evidence, recovery and the reservation/payment boundary |
+| Day 3: reliable notifications | [B04](exercises/b04-reliable-notifications.md) | Atomic change-to-event handoff, duplicate delivery, receiver outage and retry age |
+| Day 3: live updates | [B05](exercises/b05-reconnect-after-missed-updates.md) | Replay, retention gaps, snapshots and transport choices |
+| Day 4: cash commitments | [B06](exercises/b06-cash-commitments.md) | Fresh cash, commitments, concurrent allocations and stale-feed policy |
+| Day 4: reconciliation | [B07](exercises/b07-restartable-reconciliation.md) | Matching, checkpoint restart, duplicate-safe corrections and investigation |
+| Day 5: unseen rehearsal | [B08](exercises/b08-unseen-component.md), [D2](../d1-d2-architecture-rehearsals.md#d2--non-financial-mock) | Unseen problem, changed requirement, failure and review |
+| Optional Day 6: Twitter | [B09](exercises/b09-chronological-feeds-and-a-ranking-fallback.md) | Feed order, fan-out choices, celebrity load, pagination and ranking fallback |
+| Optional Day 7: Uber | [B10](exercises/b10-driver-offers-and-assignment.md), [B02](exercises/b02-b11-reservations-and-appointments.md#b02--last-seat-reservations), [B04](exercises/b04-reliable-notifications.md), [B05](exercises/b05-reconnect-after-missed-updates.md) | Fresh locations, offers, assignment, expiry, notification and reconnect |
+| Optional Day 8: Discord | [M2](exercises/m2-message-history.md) storage follow-ups | Channel/time query, cursor, hot partition, coalescing and live migration |
+| Further: appointment booking | [B11](exercises/b02-b11-reservations-and-appointments.md#b11--appointment-booking-transfer) | Reuse the reservation rule with clinician/time slots |
+| Further: settlement shortfall | [B12](exercises/b12-settlement-shortfall.md) | Match one line to many transfers; separate accounts and currencies |
+| Further: rate limiter | [B13](exercises/b13-fixed-window-rate-limit.md) | Atomic quota decision, boundary bursts and shared-store failure |
+| Further: image processing | [B14](exercises/b14-image-processing-worker-recovery.md) | Upload, worker ownership, retry, completion and notification |
+| Further: memory limit and bit vector | [B15](exercises/b15-a-memory-bounded-integer-set.md) | Bounded integer membership and explicit memory cost |
+| Further: sharded search | [B16](exercises/b16-merge-ranked-search-results-from-shards.md) | Ordered merge, deduplication, bounded output and incomplete results |
+| Full architecture mocks | [D1/D2](../d1-d2-architecture-rehearsals.md) | One unseen financial and one unseen non-financial design, 60 minutes each |

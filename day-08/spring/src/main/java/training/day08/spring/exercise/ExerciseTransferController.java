@@ -15,6 +15,6 @@ public class ExerciseTransferController {
     @PostMapping
     public ResponseEntity<TransferService.Transfer> submit(
             @RequestHeader("Idempotency-Key") String key, @Valid @RequestBody CreateTransferRequest request) {
-        throw new UnsupportedOperationException("TODO HTTP mapping; see exercise.md");
+        throw new UnsupportedOperationException("TODO HTTP mapping; see day-08/spring/idempotent-transfer-http-mapping.md");
     }
 }

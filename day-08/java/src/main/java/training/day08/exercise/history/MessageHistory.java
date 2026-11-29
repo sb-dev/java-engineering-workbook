@@ -22,7 +22,7 @@ public final class MessageHistory {
         Objects.requireNonNull(value, name);
         if (value.isBlank()) throw new IllegalArgumentException(name + " is blank");
     }
-    // Implement the contract in day-08/java/exercises/history.md. Write tests in this package.
+    // Implement the contract in day-08/java/exercises/m2-message-history.md. Write tests in this package.
     public static Page getPage(List<Message> messages, String channelId, Cursor before, int limit) {
         throw new UnsupportedOperationException("TODO M2");
     }
