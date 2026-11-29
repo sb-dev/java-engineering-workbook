@@ -35,13 +35,15 @@ record RankedPage(List<Post> items, boolean usedFallback)
 
 ## Example
 
-followed posts `(id=1,time=10:00)` and `(id=2,time=10:01)` return `[2,1]`. Scores `{1:9,2:4}` return `[1,2]`. A scorer failure returns `[2,1]` and marks the fallback.
+Two followed posts have keys `(id=1,time=10:00)` and `(id=2,time=10:01)`. Chronological order is `[2,1]`. With scores `{1:9,2:4}`, ranking returns `[1,2]`. A scorer failure returns `[2,1]` and marks the fallback.
 
 ## Tests to write
 
 Cover follow filtering; same-time ordering; full pagination; a new post between pages; scorer tie/error/non-finite value; duplicate IDs; unchanged input; immutable output.
 
 ## Design follow-up
+
+The core works on an in-memory post list and a supplied scorer. Cover distributed feed storage and production ranking in the design discussion.
 
 Failure trace: ranking succeeds for one post and fails for the next. The response must use one consistent ordering, not a mixture.
 

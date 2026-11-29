@@ -34,7 +34,7 @@ Notification acknowledgement requires success and is repeatable. Returned lists 
 
 ## Example
 
-attempt `1` expires. Attempt `2` starts. A late completion from attempt `1` must fail; attempt `2` may complete.
+Attempt `1` expires. A worker claims the job again and starts attempt `2`. A late completion from attempt `1` must fail. Attempt `2` may complete.
 
 ## Tests to write
 

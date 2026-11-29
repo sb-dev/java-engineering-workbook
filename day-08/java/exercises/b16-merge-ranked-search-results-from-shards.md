@@ -32,13 +32,15 @@ record Result(List<Hit> hits, boolean complete, Set<String> unavailableShardIds)
 
 ## Example
 
-shard A has `[(z,20),(b,10),(x,4)]`; shard B has `[(a,10),(b,8)]`. For `k=3`, return `[(z,20),(a,10),(b,10)]`.
+Shard A has `[(z,20),(b,10),(x,4)]`. Shard B has `[(a,10),(b,8)]`. For `k=3`, return `[(z,20),(a,10),(b,10)]`.
 
 ## Tests to write
 
 Cover score ties; duplicate runs; repeated IDs with different scores; empty shards; all shards unavailable; partial results; invalid sort order; immutable result. Compare seeded cases with a flatten-and-sort oracle in tests only.
 
 ## Design follow-up
+
+The core consumes shard responses that have already been fetched. Cover network calls, retries and deadlines in the retrieval design.
 
 Failure trace: one shard times out while others complete. Return explicit partial status. Do not present the available subset as a globally complete ranking.
 

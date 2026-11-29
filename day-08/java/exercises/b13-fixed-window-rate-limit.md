@@ -23,7 +23,7 @@ Require a positive limit and a positive whole-millisecond window. Invalid values
 
 ## Example
 
-limit `2`, window `10s`, calls at `00:00:01` return remaining `1`, then `0`, then rejected with `0`. At `00:00:10`, the next call succeeds with `1` remaining.
+Set the limit to `2` and the window to `10s`. The first two calls at `00:00:01` succeed and return `1` and `0` remaining. The third call is rejected with `0` remaining. At `00:00:10`, the next call succeeds with `1` remaining.
 
 ## Tests to write
 

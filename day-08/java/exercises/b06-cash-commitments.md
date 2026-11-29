@@ -38,7 +38,7 @@ Bank updates must not move observation time backwards. The same timestamp may re
 
 ## Example
 
-posted 100, bank cash 70, commitment 40 gives customer-available 60 and bank-available 30. A new payout of 31 cannot reserve.
+Start with a posted balance of 100, bank cash of 70 and a commitment of 40. Customer availability is 60 and bank availability is 30. A new payout of 31 cannot reserve funds.
 
 ## Tests to write
 

@@ -32,7 +32,7 @@ public long storageBytes()
 
 ## Example
 
-universe 65 uses 16 payload bytes. Adding 0 and 64 gives size 2. Adding 64 again returns false.
+A universe of 65 values uses 16 payload bytes. Adding 0 and 64 gives size 2. Adding 64 again returns false.
 
 ## Tests to write
 

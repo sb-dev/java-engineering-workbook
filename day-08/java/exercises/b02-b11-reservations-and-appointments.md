@@ -32,9 +32,13 @@ A free or expired seat can acquire a hold. Sample the clock once after entering 
 
 Confirmation requires the correct seat, customer and current token before expiry. A failed match returns empty. A successful confirmation returns `Booking("booking-" + token, seatId, customerId, token)`. That exact confirmation returns the same booking on every retry, even after the old deadline. A confirmed seat cannot be held again. Return an unmodifiable booking snapshot.
 
-Example: Alice holds S until 10:00:30. At 10:00:10 her retry keeps that deadline. At 10:00:30 her confirmation fails. Bob can now obtain a new hold. Alice's old token cannot confirm Bob's hold. Bob's confirmation returns one stable booking.
+### Example
 
-Tests: exact expiry, one nanosecond before expiry, same-owner retry, wrong owner, wrong seat, wrong token, replacement hold, confirmation replay, two concurrent customers, invalid token supplier.
+Alice holds S until 10:00:30. At 10:00:10 her retry keeps that deadline. At 10:00:30 her confirmation fails. Bob can now obtain a new hold. Alice's old token cannot confirm Bob's hold. Bob's confirmation returns one stable booking.
+
+### Tests to write
+
+Cover exact expiry, one nanosecond before expiry, same-owner retry, wrong owner, wrong seat, wrong token, replacement hold, confirmation replay, two concurrent customers and an invalid token supplier.
 
 ### Design follow-up
 
@@ -58,9 +62,15 @@ Core: 20 minutes. A resource ID identifies one clinician and one fixed slot, suc
 
 ### Task
 
-Use the B02 implementation with two slot IDs as the known resources. Write appointment-specific tests using the existing constructor and methods. Test that two patients cannot reserve the same slot, but different slots can be reserved independently. Repeat a hold request, confirm with the wrong patient, let a hold expire, and retry a successful confirmation. Preserve the [B02 contract](#b02--last-seat-reservations) for outputs and exceptions.
+Use the B02 implementation with two slot IDs as the known resources. Preserve the [B02 contract](#b02--last-seat-reservations) for outputs and exceptions.
 
-Example: patient A holds 09:00; patient B gets empty for 09:00 but can hold 09:30. Both valid confirmations return different stable booking IDs.
+### Example
+
+Patient A holds 09:00. Patient B gets an empty result for 09:00 and can still hold 09:30. Both valid confirmations return different stable booking IDs.
+
+### Tests to write
+
+Check that only one patient can hold a slot and that different slots can be held independently. Repeat a hold request, confirm with the wrong patient, let a hold expire and retry a successful confirmation.
 
 ### Design follow-up
 

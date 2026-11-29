@@ -39,7 +39,9 @@ Start with expected amounts `T1=100, T2=200, T3=50`. Process `B1/T1=90`, its dup
 
 ## Tests to write
 
-Stop after each prefix and restore. Check duplicate rows, conflicts, unmatched rows, missing transfers, zero differences, invalid cursors or effects, and immutable snapshots.
+- Stop after each prefix and restore. Check duplicate rows, conflicts, zero differences and invalid cursors or effects.
+- Include a bank row for an unknown transfer and an expected transfer with no bank row. Check that `checkpoint().unmatched()` contains the bank row and `missingTransfers()` contains only the ID of the expected transfer.
+- Mutate the caller's `expected` map and `rows` list after construction. Check that processing uses the original data. Verify that the snapshot collections and missing-transfer set are unmodifiable.
 
 ## Design follow-up
 

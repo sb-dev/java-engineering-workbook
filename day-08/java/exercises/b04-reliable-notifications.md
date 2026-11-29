@@ -35,7 +35,7 @@ Use positive durations and limits. Null arguments throw `NullPointerException`. 
 
 ## Example
 
-accept `e1`; receiver processes it; worker stops before recording delivery; `e1` remains ready; the receiver ignores its replay. Record delivery only after the acknowledgement.
+Accept `e1` and send it to the receiver. The receiver processes it. The worker stops before recording delivery, so `e1` remains ready. The receiver ignores the replay. Record delivery only after the acknowledgement.
 
 ## Tests to write
 

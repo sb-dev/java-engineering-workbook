@@ -35,7 +35,7 @@ All returned collections are immutable snapshots. Positive durations are require
 
 ## Example
 
-offer `o1` expires at `10:00:05`. Acceptance at `10:00:05` returns `EXPIRED`. A new offer may then reserve the driver.
+Offer `o1` expires at `10:00:05`. Acceptance at `10:00:05` returns `EXPIRED`. A new offer may then reserve the driver.
 
 ## Tests to write
 

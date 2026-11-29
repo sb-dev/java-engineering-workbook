@@ -8,7 +8,7 @@ For ranking, first prepare the chronological order. Evaluate the scorer once per
 
 ## Trace fallback after partial scoring
 
-At 10:00, post 1 receives score 9. At 10:01, post 2 receives score 4. Successful ranking returns `[1,2]`. In a separate test, let the call for post 2 succeed and throw on the next call for post 1. The reference visits posts in chronological feed order, so fallback returns `[2,1]` with `usedFallback=true`. Check invocation counts and repeat with a non-finite score.
+Post 1 was created at 10:00 and post 2 at 10:01. The scorer gives post 1 a 9 and post 2 a 4. Successful ranking returns `[1,2]`. In a separate test, let the call for post 2 succeed and throw on the next call for post 1. The reference visits posts in chronological feed order, so fallback returns `[2,1]` with `usedFallback=true`. Check invocation counts and repeat with a non-finite score.
 
 Use the same timestamp on two posts to test ID order. Insert a newer post after page one and resume with the original full key. Validation is O(n). Sorting and scoring the m eligible rows takes O(m log m) time plus scorer work. The reference keeps O(n) extra storage.
 

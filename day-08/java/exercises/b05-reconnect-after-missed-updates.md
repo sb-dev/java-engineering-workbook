@@ -26,7 +26,7 @@ The empty log accepts cursor `0` and returns no updates. Reject cursors below ze
 
 ## Example
 
-capacity `2`, values `A`, `B`, `C`. Cursor `1` returns sequences `2,3`. Cursor `0` requires snapshot `C` with latest sequence `3`.
+With capacity `2`, append `A`, `B` and `C`. Cursor `1` returns sequences `2,3`. Cursor `0` requires snapshot `C` with latest sequence `3`.
 
 ## Tests to write
 
