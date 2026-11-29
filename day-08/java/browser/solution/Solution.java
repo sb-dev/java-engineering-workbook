@@ -64,6 +64,6 @@ public final class Solution {
         Page last = getPage(messages,"c",first.nextCursor(),1);
         if (!last.items().equals(List.of(messages.get(0))) || last.nextCursor()!=null)
             throw new AssertionError("last page");
-        System.out.println("3 example checks passed. Add your own cases from exercises/history.md.");
+        System.out.println("3 example checks passed. Add your own cases from exercises/m2-message-history.md.");
     }
 }

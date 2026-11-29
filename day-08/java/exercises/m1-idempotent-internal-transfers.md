@@ -4,6 +4,10 @@ Goal: implement a small transfer processor and explain what a retry can safely r
 
 Allow 60 minutes in your IDE. Start with [`TransferProcessor`](../src/main/java/training/day08/exercise/transfers/TransferProcessor.java). Write tests under `src/test/java/training/day08/exercise/transfers/`. Keep the reference package and hints closed.
 
+## Task
+
+Implement the constructor, `submit`, `balances` and `ledger`. First test a single posting, a declined transfer and an exact retry. Once they work, open the concurrency requirement and add competing requests. Write a short failure trace after the core tests pass.
+
 ## Problem
 
 Two accounts use the same currency. A client can repeat a request after losing its response. Move the exact amount once. Return the original result when the client repeats the same key and parameters.
@@ -56,7 +60,7 @@ Start with `A=100, B=0`.
 
 Cover a successful transfer, exact replay, conflicting key, insufficient funds, replay of a decline after funding, unknown account, zero/negative amount, source/destination equality, overflow, balanced entries and input/result isolation.
 
-Explain the costs of a lookup, a submission and a snapshot. State which rule must always hold.
+Explain the costs of a lookup, a submission and each snapshot. State which rule must always hold.
 
 <details>
 <summary>Changed requirement — open after the first working version</summary>
@@ -78,6 +82,6 @@ This exercise uses process memory. A lock can prevent local races. It does not m
 
 Record your result in the [review](../../REVIEW.md) first.
 
-[Hints](../../HINTS.md#m1--internal-transfers) · [Solution notes](../../SOLUTIONS.md#m1--internal-transfers) · [Reference implementation](../src/main/java/training/day08/solution/transfers/TransferProcessor.java) · [Reference check](../src/test/java/training/day08/solution/transfers/TransferProcessorReferenceCheck.java)
+[Hints](../../HINTS.md#m1--internal-transfers) · [Detailed solution](../../solutions/m1-idempotent-internal-transfers.md) · [Reference implementation](../src/main/java/training/day08/solution/transfers/TransferProcessor.java) · [Reference check](../src/test/java/training/day08/solution/transfers/TransferProcessorReferenceCheck.java)
 
 From `day-08/java/`, run `sh ./mvnw -Dtest=TransferProcessorReferenceCheck test`.
